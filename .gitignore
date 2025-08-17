@@ -1,0 +1,66 @@
+# Hub Infrastructure .gitignore
+
+# InfluxDB data and runtime files
+influx/influxd.bolt
+influx/influxd.sqlite
+influx/engine/
+influx/data/
+influx/wal/
+influx/meta/
+
+# MinIO data and system files
+minio/.minio.sys/
+minio/data/
+minio/*
+!minio/.gitkeep
+
+# NATS JetStream data
+nats/jetstream/
+nats/nats-server.pid
+nats/*.log
+
+# Docker runtime files
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Backup files
+*.bak
+*.backup
+*.old
+
+# SSL certificates and keys (if any)
+*.pem
+*.key
+*.crt
+*.cert
+
+# Local development overrides
+docker-compose.override.yml
+docker-compose.local.yml

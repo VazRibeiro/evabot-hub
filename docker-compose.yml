@@ -1,0 +1,43 @@
+version: "3.9"
+services:
+  nats:
+    image: nats:2.10-alpine
+    command: ["-js", "-sd", "/data", "-m", "8222"]
+    ports: ["4222:4222", "8222:8222"]
+    volumes: ["./nats:/data"]
+    restart: unless-stopped
+
+  influxdb:
+    image: influxdb:2.7
+    ports: ["8086:8086"]
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: adminadmin
+      DOCKER_INFLUXDB_INIT_ORG: r4f
+      DOCKER_INFLUXDB_INIT_BUCKET: telemetry_raw
+      DOCKER_INFLUXDB_INIT_RETENTION: 365d   # hot raw, per your requirement
+    volumes:
+      - ./influx:/var/lib/influxdb2
+    restart: unless-stopped
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    ports: ["9000:9000", "9001:9001"]
+    environment:
+      MINIO_ROOT_USER: miniokey
+      MINIO_ROOT_PASSWORD: miniopass123
+    volumes: ["./minio:/data"]
+    restart: unless-stopped
+
+  livekit:
+    # Linux hub recommended; host networking simplifies UDP/NAT for WebRTC
+    image: livekit/livekit-server:latest
+    network_mode: host
+    command: >
+      --dev
+      --bind 0.0.0.0
+      --ws-port 7880
+      --keys devkey:devsecret
+    restart: unless-stopped
