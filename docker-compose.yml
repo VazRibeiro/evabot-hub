@@ -15,7 +15,7 @@ services:
       DOCKER_INFLUXDB_INIT_PASSWORD: adminadmin
       DOCKER_INFLUXDB_INIT_ORG: r4f
       DOCKER_INFLUXDB_INIT_BUCKET: telemetry_raw
-      DOCKER_INFLUXDB_INIT_RETENTION: 365d   # hot raw, per your requirement
+      DOCKER_INFLUXDB_INIT_RETENTION: 365d   # hot raw
     volumes:
       - ./influx:/var/lib/influxdb2
     restart: unless-stopped
@@ -31,7 +31,7 @@ services:
     restart: unless-stopped
 
   livekit:
-    # Linux hub recommended; host networking simplifies UDP/NAT for WebRTC
+    # Linux hub; host networking simplifies UDP/NAT for WebRTC
     image: livekit/livekit-server:latest
     network_mode: host
     command: >
